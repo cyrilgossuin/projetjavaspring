@@ -5,5 +5,7 @@ public class DeviceEvent {
     long id;
     String eventType;
     LocalDateTime eventTimestamp;
-    
+    long deviceId;
+    double value;
+    String message;
 }
