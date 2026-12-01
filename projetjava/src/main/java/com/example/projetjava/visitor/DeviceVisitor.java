@@ -16,14 +16,7 @@ public interface DeviceVisitor { // interface donc les visiteurs doivent impleme
 
     // il faut maintenant recup le rapport du visiteur il faut 
     // prendre le rapport
+
+    String getReportContent();
     
-
-
-
-
-
-
-
-
-
 }

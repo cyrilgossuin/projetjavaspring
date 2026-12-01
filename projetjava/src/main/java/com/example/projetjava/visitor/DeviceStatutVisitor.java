@@ -1,5 +1,5 @@
 package com.example.projetjava.visitor;
 
-public class visiteursconcrets {
-
+public class DeviceStatutVisitor {
+    
 }
