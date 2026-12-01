@@ -1,6 +1,6 @@
 package com.example.projetjava.observer;
 
-public class EmailObserver {
+public class EmailObserver extends EventObserver {
     private String emailAddress;
 
     public void update(String message) {
