@@ -1,55 +1,76 @@
 package com.example.projetjava.domain;
-import java.time.LocalDateTime;
 
 import com.example.projetjava.visitor.DeviceVisitor;
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
-
-@Entity  // on fait du sql lol
+@Entity
 public class DeviceEvent {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // pr incrementer 
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
-    private EventType eventType;
+    private EventTypeCamera eventType;
+    private EventTypeThermometer thermometerEventType;
     private LocalDateTime timestamp;
     private Long deviceId;
     private Double value;
     private String message;
-    public DeviceEvent() {
+    private EventTypeCamera type;
 
+    public DeviceEvent() {
     }
 
-    public DeviceEvent(EventType eventType, LocalDateTime timestamp, Long deviceId , Double value, String message ){
+    public DeviceEvent(EventTypeCamera eventType, LocalDateTime timestamp, Long deviceId, Double value, String message, EventTypeCamera type) {
         this.eventType = eventType;
         this.timestamp = timestamp;
         this.deviceId = deviceId;
         this.value = value;
         this.message = message;
-
+        this.type = type;
     }
+
+    public DeviceEvent(EventTypeThermometer thermometerEventType, LocalDateTime timestamp, Long deviceId, Double value, String message) {
+        this.thermometerEventType = thermometerEventType;
+        this.timestamp = timestamp;
+        this.deviceId = deviceId;
+        this.value = value;
+        this.message = message;
+    }
+
     public void accept(DeviceVisitor visitor) {
-    visitor.visit(this);
-} //la methode device et deviceevent peuvent etre visitee par visitor et 
-// les autres (pattern visiteur)
-
-    public Long getId() { 
-        return id; 
+        visitor.visit(this);
     }
-    public EventType getEventType() { 
+
+    public Long getId() {
+        return id;
+    }
+
+    public EventTypeCamera getEventType() {
         return eventType;
+    }
 
-     }
-    public LocalDateTime getTimestamp() { 
+    public EventTypeThermometer getThermometerEventType() {
+        return thermometerEventType;
+    }
+
+    public void setThermometerEventType(EventTypeThermometer thermometerEventType) {
+        this.thermometerEventType = thermometerEventType;
+    }
+
+    public LocalDateTime getTimestamp() {
         return timestamp;
-     }
-    public Long getDeviceId() { 
-        return deviceId; 
     }
-    public Double getValue() { 
-        return value; 
+
+    public Long getDeviceId() {
+        return deviceId;
     }
-    public String getMessage() { 
-        return message; }
-    
+
+    public Double getValue() {
+        return value;
+    }
+
+    public String getMessage() {
+        return message;
+    }
 }

@@ -1,7 +1,7 @@
 package com.example.projetjava.domain;
 
-public enum EventType {
+public enum EventTypeCamera {
+    NORMAL,
     MOTION_DETECTED,
     INTRUSION_DETECTED, 
-    TEMPERATURE_CHANGED,
 }

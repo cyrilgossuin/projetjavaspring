@@ -3,16 +3,14 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import com.example.projetjava.service.DeviceEventService;
 import com.example.projetjava.domain.CameraDevice;
-import com.example.projetjava.domain.Device;
-import com.example.projetjava.domain.DeviceEvent;
 import com.example.projetjava.domain.DeviceStatus;
 import com.example.projetjava.domain.DeviceType;
 import com.example.projetjava.domain.ThermometerDevice;
-/*import com.example.projetjava.domain.DeviceMessage;*/
 import com.example.projetjava.repository.DeviceRepository;
-
+import com.example.projetjava.domain.EventTypeCamera;
+import com.example.projetjava.domain.EventTypeThermometer;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+
 @Component
 public class DeviceSimulator implements CommandLineRunner {
     private DeviceEventService eventService;
@@ -31,9 +29,9 @@ public class DeviceSimulator implements CommandLineRunner {
 
 
     // Création de quelques devices fictifs
-    CameraDevice camEntree = new CameraDevice("Caméra Entrée", DeviceType.CAMERA, DeviceStatus.ACTIVE, 75.0f, 12.0f, LocalDate.of(2026, 2, 10));
-    CameraDevice camJardin = new CameraDevice("Caméra Jardin", DeviceType.CAMERA, DeviceStatus.ACTIVE, 80.0f, 92.5f, LocalDate.of(2026, 3, 15));
-    CameraDevice camGarage = new CameraDevice("Caméra Garage", DeviceType.CAMERA, DeviceStatus.MAINTENANCE, 50.0f, 0.0f, LocalDate.of(2026, 1, 20));
+    CameraDevice camEntree = new CameraDevice("Caméra Entrée", DeviceType.CAMERA, DeviceStatus.ACTIVE, 75.0f, 12.0f, LocalDate.of(2026, 2, 10), EventTypeCamera.NORMAL);
+    CameraDevice camJardin = new CameraDevice("Caméra Jardin", DeviceType.CAMERA, DeviceStatus.ACTIVE, 80.0f, 92.5f, LocalDate.of(2026, 3, 15), EventTypeCamera.MOTION_DETECTED);
+    CameraDevice camGarage = new CameraDevice("Caméra Garage", DeviceType.CAMERA, DeviceStatus.MAINTENANCE, 50.0f, 0.0f, LocalDate.of(2026, 1, 20), EventTypeCamera.NORMAL);
     // Sauvegarde des devices dans le repository
     repository_camera.save(camEntree);
     repository_camera.save(camJardin);
@@ -42,9 +40,9 @@ public class DeviceSimulator implements CommandLineRunner {
     
 
     // Création de quelques thermomètres fictifs
-    ThermometerDevice thermoSalon = new ThermometerDevice("Thermomètre Salon", DeviceType.THERMOMETER, DeviceStatus.ACTIVE, 26.0f, 21.5f, LocalDate.of(2026, 2, 1));
-    ThermometerDevice thermoChambre = new ThermometerDevice("Thermomètre Chambre", DeviceType.THERMOMETER, DeviceStatus.ACTIVE, 24.0f, 29.0f, LocalDate.of(2026, 4, 5));
-    ThermometerDevice thermoCave = new ThermometerDevice("Thermomètre Cave", DeviceType.THERMOMETER, DeviceStatus.INACTIVE, 15.0f, 12.0f, LocalDate.of(2025, 11, 12));
+    ThermometerDevice thermoSalon = new ThermometerDevice("Thermomètre Salon", DeviceType.THERMOMETER, DeviceStatus.ACTIVE, 26.0f, 21.5f, LocalDate.of(2026, 2, 1), EventTypeThermometer.NORMAL);
+    ThermometerDevice thermoChambre = new ThermometerDevice("Thermomètre Chambre", DeviceType.THERMOMETER, DeviceStatus.ACTIVE, 24.0f, 29.0f, LocalDate.of(2026, 4, 5), EventTypeThermometer.NORMAL);
+    ThermometerDevice thermoCave = new ThermometerDevice("Thermomètre Cave", DeviceType.THERMOMETER, DeviceStatus.INACTIVE, 15.0f, 12.0f, LocalDate.of(2025, 11, 12), EventTypeThermometer.TEMPERATURE_ABNORMAL);
     //
     repository_thermo.save(thermoSalon);
     repository_thermo.save(thermoChambre);

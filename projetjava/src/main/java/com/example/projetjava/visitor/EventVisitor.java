@@ -2,7 +2,7 @@
 package com.example.projetjava.visitor;
 import com.example.projetjava.domain.Device;
 import com.example.projetjava.domain.DeviceEvent;
-import com.example.projetjava.domain.EventType;
+import com.example.projetjava.domain.EventTypeCamera;
 import org.springframework.stereotype.Component;
 import java.util.*;
 @Component 
@@ -15,7 +15,7 @@ public class EventVisitor implements DeviceVisitor{
 
     private int totevent;
     private float tempmin, tempmax, tempmoy;
-    private Map<EventType, Integer> NbreParType=new HashMap<>(); // sorte de dico 
+    private Map<EventTypeCamera, Integer> NbreParType=new HashMap<>(); // sorte de dico 
     // (Type evenement : nbre d'occurence de cet event)
     private Map<String, Integer> NbreParAppareil=new HashMap<>();// par appareil
     private Map<String, Integer> NbreParPeriode=new HashMap<>(); // meme chose
@@ -38,7 +38,7 @@ public class EventVisitor implements DeviceVisitor{
        totevent++;
 
 
-       EventType type=deviceEvent.getEventType(); // on trouve le type
+       EventTypeCamera type=deviceEvent.getEventType(); // on trouve le type
        // A FINIR
          }
     @Override
