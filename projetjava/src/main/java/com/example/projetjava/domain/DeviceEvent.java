@@ -2,8 +2,9 @@ package com.example.projetjava.domain;
 import java.time.LocalDateTime;
 
 import com.example.projetjava.visitor.DeviceVisitor;
-
 import jakarta.persistence.*;
+
+
 @Entity  // on fait du sql lol
 public class DeviceEvent {
     @Id
