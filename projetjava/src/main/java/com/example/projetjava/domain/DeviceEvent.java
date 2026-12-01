@@ -4,13 +4,14 @@ import com.example.projetjava.visitor.DeviceVisitor;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+//Evenement, il transporte des evenements, contient les infos de l'evenement (type, timestamp, deviceId, value, message)
 @Entity
 public class DeviceEvent {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
-    private EventTypeCamera eventType;
+    private EventTypeCamera cameraEventType;
     private EventTypeThermometer thermometerEventType;
     private LocalDateTime timestamp;
     private Long deviceId;
@@ -22,7 +23,7 @@ public class DeviceEvent {
     }
 
     public DeviceEvent(EventTypeCamera eventType, LocalDateTime timestamp, Long deviceId, Double value, String message, EventTypeCamera type) {
-        this.eventType = eventType;
+        this.cameraEventType = cameraEventType;
         this.timestamp = timestamp;
         this.deviceId = deviceId;
         this.value = value;
@@ -46,8 +47,8 @@ public class DeviceEvent {
         return id;
     }
 
-    public EventTypeCamera getEventType() {
-        return eventType;
+    public EventTypeCamera getCameraEventType() {
+        return cameraEventType;
     }
 
     public EventTypeThermometer getThermometerEventType() {

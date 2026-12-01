@@ -11,6 +11,8 @@ import com.example.projetjava.domain.EventTypeCamera;
 import com.example.projetjava.domain.EventTypeThermometer;
 import java.time.LocalDate;
 
+
+//juste un simulator pour envoyer des events fictifs, pas de logique de simulation complexe
 @Component
 public class DeviceSimulator implements CommandLineRunner {
     private DeviceEventService eventService;

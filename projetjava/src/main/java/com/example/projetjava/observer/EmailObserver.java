@@ -4,22 +4,16 @@ import com.example.projetjava.domain.DeviceEvent;
 import org.springframework.stereotype.Component;
 import com.example.projetjava.domain.EventTypeThermometer;
 
-@Component("email")
+
+@Component //dit a spring de gerer cette classe
 public class EmailObserver implements DeviceEventObserver {
-
-    private String emailAddress = "admin@example.com";
-
-    public EmailObserver() {
-    }
-
-    public EmailObserver(String emailAddress) {
-        this.emailAddress = emailAddress;
-    }
-
-    @Override
     public void onEvent(DeviceEvent event) {
-        if (event.getThermometerEventType() == EventTypeThermometer.TEMPERATURE_ABNORMAL) {
-            System.out.println("Sending email to " + emailAddress + ": Température anormale sur " + event);
+        // C'est ICI qu'on regarde event et qu'on lance l'action d'alarme
+        if ("MOTION_DETECTED".equals(event.getCameraEventType())) {
+            System.out.println("Email : mouvement détecté DANS EMAIL OBSERVER");
+        }
+        if ("TEMPERATURE_CHANGED".equals(event.getThermometerEventType())) {
+            System.out.println("Email : température a changé DANS EMAIL OBSERVER");
         }
     }
 }

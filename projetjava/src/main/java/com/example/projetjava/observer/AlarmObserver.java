@@ -1,11 +1,20 @@
 package com.example.projetjava.observer;
+import org.springframework.stereotype.Component;
+import com.example.projetjava.domain.DeviceEventObserver;
+import com.example.projetjava.domain.DeviceEvent;
 
-public class AlarmObserver extends EventObserver {
-    private String alarmId;
 
-    public void update(String message) {
-        // Logic to trigger the alarm with the specified alarm ID
-        System.out.println("Triggering alarm " + alarmId + ": " + message);
+//observateur, definit methodes que les observateurs doivent implementer
+@Component //dit a spring de gerer cette classe
+public class AlarmObserver implements DeviceEventObserver {
+    public void onEvent(DeviceEvent event) {
+        // C'est ICI qu'on regarde event et qu'on lance l'action d'alarme
+        if ("INTRUSION_DETECTED".equals(event.getCameraEventType())) {
+            System.out.println("ALARME : intrusion détectée DANS ALARM OBSERVER");
+        }
+        if ("TEMPERATURE_ABNORMAL".equals(event.getThermometerEventType())) {
+            System.out.println("ALARME : temperature anormale détectée DANS ALARM OBSERVER");
+        }
     }
 
 }
