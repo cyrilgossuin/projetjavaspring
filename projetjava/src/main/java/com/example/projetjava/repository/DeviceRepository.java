@@ -7,6 +7,6 @@ import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 
 @RepositoryRestResource
 public interface DeviceRepository extends JpaRepository<Device, Long> {
- List<Device> findByDeviceType(DeviceType deviceType);
+    List<Device> findByDeviceType(DeviceType deviceType);
 }
 
