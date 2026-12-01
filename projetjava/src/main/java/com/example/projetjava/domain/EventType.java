@@ -1,10 +1,8 @@
 package com.example.projetjava.domain;
 
 public enum EventType {
-    TEMPERATURE,
-    HUMIDITY,
-    PRESSURE,
-    MOTION,
-    LIGHT,
-    SOUND
+    MOTION_DETECTED,
+    INTRUSION_DETECTED, 
+    TEMPERATURE_CHANGED,
+    TEMPERATURE_ABNORMAL
 }
