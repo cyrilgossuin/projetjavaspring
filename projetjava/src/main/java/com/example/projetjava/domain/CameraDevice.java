@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 @Entity 
 public class CameraDevice extends Device {
-        public CameraDevice(long id, String name, DeviceType deviceType, DeviceStatus status, float parameter1, float measurement1, LocalDate installationDate) {
-        super( id,  name,  deviceType,  status,  parameter1,  measurement1,  installationDate);
+        public CameraDevice( String name, DeviceType deviceType, DeviceStatus status, float parameter1, float measurement1, LocalDate installationDate) {
+        super( name,  deviceType,  status,  parameter1,  measurement1,  installationDate);
     }
 }
