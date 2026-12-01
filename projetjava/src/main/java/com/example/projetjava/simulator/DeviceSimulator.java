@@ -8,18 +8,19 @@ import com.example.projetjava.domain.DeviceEvent;
 import com.example.projetjava.domain.DeviceStatus;
 import com.example.projetjava.domain.DeviceType;
 import com.example.projetjava.domain.ThermometerDevice;
-import com.example.projetjava.domain.DeviceMessage;
+/*import com.example.projetjava.domain.DeviceMessage;*/
 import com.example.projetjava.repository.DeviceRepository;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 @Component
 public class DeviceSimulator implements CommandLineRunner {
-    private final DeviceEventService eventService;
-    private final DeviceRepository repository_camera;
-    private final DeviceRepository repository_thermo;
+    private DeviceEventService eventService;
+    private DeviceRepository repository_camera;
+    private DeviceRepository repository_thermo;
+
     public DeviceSimulator(DeviceEventService eventService) {
-    this.eventService = eventService;
+        this.eventService = eventService;
     }
     @Override
     public void run(String... args) {
@@ -27,6 +28,8 @@ public class DeviceSimulator implements CommandLineRunner {
     // mouvement, intrusion, température normale,
     // variation importante, température anormale.
     // Chaque message passe par eventService.process(...).
+
+
     // Création de quelques devices fictifs
     CameraDevice camEntree = new CameraDevice("Caméra Entrée", DeviceType.CAMERA, DeviceStatus.ACTIVE, 75.0f, 12.0f, LocalDate.of(2026, 2, 10));
     CameraDevice camJardin = new CameraDevice("Caméra Jardin", DeviceType.CAMERA, DeviceStatus.ACTIVE, 80.0f, 92.5f, LocalDate.of(2026, 3, 15));
@@ -35,11 +38,14 @@ public class DeviceSimulator implements CommandLineRunner {
     repository_camera.save(camEntree);
     repository_camera.save(camJardin);
     repository_camera.save(camGarage);
+
+    
+
     // Création de quelques thermomètres fictifs
     ThermometerDevice thermoSalon = new ThermometerDevice("Thermomètre Salon", DeviceType.THERMOMETER, DeviceStatus.ACTIVE, 26.0f, 21.5f, LocalDate.of(2026, 2, 1));
     ThermometerDevice thermoChambre = new ThermometerDevice("Thermomètre Chambre", DeviceType.THERMOMETER, DeviceStatus.ACTIVE, 24.0f, 29.0f, LocalDate.of(2026, 4, 5));
     ThermometerDevice thermoCave = new ThermometerDevice("Thermomètre Cave", DeviceType.THERMOMETER, DeviceStatus.INACTIVE, 15.0f, 12.0f, LocalDate.of(2025, 11, 12));
-    // Sauvegarde des thermomètres dans le repository
+    //
     repository_thermo.save(thermoSalon);
     repository_thermo.save(thermoChambre);
     repository_thermo.save(thermoCave);
