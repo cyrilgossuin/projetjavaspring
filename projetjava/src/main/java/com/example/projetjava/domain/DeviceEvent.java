@@ -10,7 +10,7 @@ public class DeviceEvent {
     @GeneratedValue(strategy = GenerationType.IDENTITY) // pr incrementer 
     private long id;
 
-    private EventType eventType;
+    //private EventType eventType;
     private LocalDateTime timestamp;
     private Long deviceId;
     private Double value;
