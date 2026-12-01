@@ -30,7 +30,7 @@ public class Device {
 
 
     }
-    public Device(long id, String name, DeviceType deviceType, DeviceStatus status, float parameter1, float measurement1){
+    public Device(long id, String name, DeviceType deviceType, DeviceStatus status, float parameter1, float measurement1, LocalDate installationDate){
         this.id=id;
         this.name=name;
         this.deviceType=deviceType;
