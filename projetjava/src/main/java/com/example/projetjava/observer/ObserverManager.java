@@ -14,7 +14,7 @@ public class ObserverManager {
     private final Map<String, DeviceEventObserver> availableObservers; //map avec toutes les instance/beans qui heritent de
                                                                     //  DeviceEventObserver, donc EmailObserver, 
                                                                     // AlarmObserver et EventObserver
-
+                                                                    //La map est crée elle meme (grace à Spring)
     // Uniquement les observateurs actuellement actifs
     private final List<DeviceEventObserver> activeObservers = new ArrayList<>();
 
