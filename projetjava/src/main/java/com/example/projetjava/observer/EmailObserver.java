@@ -2,7 +2,7 @@ package com.example.projetjava.observer;
 import com.example.projetjava.domain.DeviceEventObserver;
 import com.example.projetjava.domain.DeviceEvent;
 import org.springframework.stereotype.Component;
-import com.example.projetjava.domain.EventTypeThermometer;
+
 
 
 @Component //dit a spring de gerer cette classe
