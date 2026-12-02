@@ -2,8 +2,8 @@
 package com.example.projetjava.visitor;
 import com.example.projetjava.domain.Device;
 import com.example.projetjava.domain.DeviceEvent;
-import com.example.projetjava.domain.EventTypeCamera;
-import com.example.projetjava.domain.EventTypeThermometer;
+//import com.example.projetjava.domain.EventTypeCamera;
+//import com.example.projetjava.domain.EventTypeThermometer;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
