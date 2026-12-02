@@ -10,8 +10,7 @@ import java.time.LocalDate;
 import java.util.*;
 @Component 
 /* 7.1 Visiteurs proposés
-• DeviceStatusVisitor : inspecte les appareils et produit un état synthétique (actif/inactif, configuration,
-mesure).
+
 • EventReportVisitor : visite les événements pour calculer le nombre d’événements par type, par appareil et
 par période, ainsi que les températures min/max/moyenne ou le volume de détections.*/
 public class EventVisitor implements DeviceVisitor{
