@@ -36,7 +36,9 @@ public class DeviceEventService {
         // 2. Comparer la mesure aux valeurs précédentes/seuils.
         // 3. Mettre à jour la mesure courante.
         // 4. Construire et enregistrer le DeviceEvent.
-        DeviceEvent event = /* création de l'événement */;
+        DeviceEvent event = new DeviceEvent();
+        event.setDevice(device);
+        event.setValue(msg.value());
         events.save(event);
 
         // Notifier après validation et création de l'événement.

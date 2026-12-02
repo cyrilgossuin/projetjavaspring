@@ -43,12 +43,19 @@ public class DeviceEvent {
         visitor.visit(this);
     }
 
-    public Long getId() {
+    public EventTypeCamera getCameraEventType() {
+        return cameraEventType;
+    }public Long getId() {
         return id;
     }
 
-    public EventTypeCamera getCameraEventType() {
-        return cameraEventType;
+    public void setId(long id) {
+        this.id = id;
+    }
+
+
+    public void setCameraEventType(EventTypeCamera cameraEventType) {
+        this.cameraEventType = cameraEventType;
     }
 
     public EventTypeThermometer getThermometerEventType() {
@@ -63,15 +70,43 @@ public class DeviceEvent {
         return timestamp;
     }
 
+    public void setTimestamp(LocalDateTime timestamp) {
+        this.timestamp = timestamp;
+    }
+
     public Long getDeviceId() {
         return deviceId;
+    }
+
+    public void setDeviceId(Long deviceId) {
+        this.deviceId = deviceId;
     }
 
     public Double getValue() {
         return value;
     }
 
+    public void setValue(Double value) {
+        this.value = value;
+    }
+
     public String getMessage() {
         return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public EventTypeCamera getType() {
+        return type;
+    }
+
+    public void setType(EventTypeCamera type) {
+        this.type = type;
+    }  
+
+    public void setDevice(Device device) {
+        this.deviceId = device.getId();
     }
 }
