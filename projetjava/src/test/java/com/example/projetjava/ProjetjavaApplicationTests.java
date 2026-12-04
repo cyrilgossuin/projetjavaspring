@@ -20,6 +20,9 @@ import com.example.projetjava.service.DeviceEventService;
 import com.example.projetjava.visitor.DeviceStatutVisitor;
 import com.example.projetjava.visitor.VisitorManager;
 
+// pr le pdf
+import java.io.File;
+
 @SpringBootTest
 class ProjetjavaApplicationTests {
 	@Autowired
@@ -32,6 +35,8 @@ class ProjetjavaApplicationTests {
 	void testVisitor() {
 		DeviceStatutVisitor visitor = new DeviceStatutVisitor();
 		String rapport = visitorManager.runEnsemble(visitor);
+		String cheminPdf = visitorManager.exportToPdf(rapport, "rapport_test");
+		assertTrue(new File(cheminPdf).exists());
 
 		System.out.println("=== RAPPORT VISITEUR ===");
 		System.out.println(rapport);
