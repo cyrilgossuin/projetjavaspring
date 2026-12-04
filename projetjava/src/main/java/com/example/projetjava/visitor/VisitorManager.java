@@ -60,13 +60,18 @@ devant en bénéficier. */
                 visitor.reset();
                 Device device = deviceRepository.findById(deviceId).orElse(null);
                 if(device !=null){
-                     device.accept(visitor);
+                     device.accept(visitor); // device doit accept le visitor
 
                 }else{
                        return "Appareil introuvable";
                 }
-                
-//// A FINIR
+        
+                List<DeviceEvent> events = eventRepository.findAll(); //findAll renvoie une liste
+                for (DeviceEvent e : events) {
+                if (e.getDeviceId() != null && e.getDeviceId() == deviceId) {
+                 e.accept(visitor); // device event doit acceoter le visitor aussi
+    }
+}
 
 
 
