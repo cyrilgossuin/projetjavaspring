@@ -15,7 +15,10 @@ public class DeviceEvent {
     private EventTypeThermometer thermometerEventType;
     private LocalDateTime timestamp;
     private Long deviceId;
+    
+    @Column(name = "event_value") //value donne une erreur
     private Double value;
+    
     private String message;
     private EventTypeCamera type;
 

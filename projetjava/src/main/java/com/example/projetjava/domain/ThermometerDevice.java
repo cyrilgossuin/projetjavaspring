@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 @Entity
 public class ThermometerDevice extends Device {
     private EventTypeThermometer type;
+    public ThermometerDevice(){}
 
 
     //j'appelle construteur et je rajoute type pour le thermometre
