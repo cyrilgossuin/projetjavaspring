@@ -84,7 +84,7 @@ public class DeviceStatutVisitor implements DeviceVisitor{
    
 
 
-
+         rapport+="Cyril est un vrai goat, vive IG \n";
         return rapport;
     }
     
