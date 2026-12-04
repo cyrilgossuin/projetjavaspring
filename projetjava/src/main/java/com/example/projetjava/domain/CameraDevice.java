@@ -8,7 +8,9 @@ import java.time.LocalDateTime;
 public class CameraDevice extends Device {
     private EventTypeCamera type;
 
-
+    public CameraDevice(){
+        
+    }
     //j'appelle construteur et je rajoute type pour la camera
     public CameraDevice( String name, DeviceType deviceType, DeviceStatus status, float parameter1, float measurement1, LocalDate installationDate, EventTypeCamera type) {
         super( name,  deviceType,  status,  parameter1,  measurement1,  installationDate);

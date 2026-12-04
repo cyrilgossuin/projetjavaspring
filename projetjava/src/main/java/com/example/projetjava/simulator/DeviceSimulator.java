@@ -19,8 +19,11 @@ public class DeviceSimulator implements CommandLineRunner {
     private DeviceRepository repository_camera;
     private DeviceRepository repository_thermo;
 
-    public DeviceSimulator(DeviceEventService eventService) {
+    public DeviceSimulator(DeviceEventService eventService, DeviceRepository repository_thermo,
+    DeviceRepository repository_camera) {
         this.eventService = eventService;
+        this.repository_camera = repository_camera;
+        this.repository_thermo = repository_thermo;
     }
     @Override
     public void run(String... args) {
