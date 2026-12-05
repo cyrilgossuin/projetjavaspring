@@ -15,7 +15,7 @@ import java.time.LocalDate;
 //juste un simulator pour envoyer des events fictifs, pas de logique de simulation complexe
 @Component
 public class DeviceSimulator implements CommandLineRunner {
-    private DeviceEventService eventService;
+    private DeviceEventService eventService; // jsp qui a fait ca mais c'est la seule erreur qu'il nous reste?
     private DeviceRepository repository_camera;
     private DeviceRepository repository_thermo;
 

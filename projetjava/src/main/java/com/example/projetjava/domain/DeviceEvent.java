@@ -26,7 +26,7 @@ public class DeviceEvent {
     }
 
     public DeviceEvent(EventTypeCamera eventType, LocalDateTime timestamp, Long deviceId, Double value, String message, EventTypeCamera type) {
-        this.cameraEventType = cameraEventType;
+        this.cameraEventType = eventType;
         this.timestamp = timestamp;
         this.deviceId = deviceId;
         this.value = value;
@@ -34,8 +34,8 @@ public class DeviceEvent {
         this.type = type;
     }
 
-    public DeviceEvent(EventTypeThermometer thermometerEventType, LocalDateTime timestamp, Long deviceId, Double value, String message) {
-        this.thermometerEventType = thermometerEventType;
+    public DeviceEvent(EventTypeThermometer eventType, LocalDateTime timestamp, Long deviceId, Double value, String message) {
+        this.thermometerEventType = eventType;
         this.timestamp = timestamp;
         this.deviceId = deviceId;
         this.value = value;
