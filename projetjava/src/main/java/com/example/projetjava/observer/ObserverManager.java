@@ -9,7 +9,7 @@ import com.example.projetjava.domain.DeviceEventObserver;
 
 //diffuseur, garde la liste des observer et permet de les activer ou desactiver
 @Component //pour que Spring puisse l'injecter dans d'autres classes
-public class ObserverManager implements DeviceEventObserver {
+public class ObserverManager {
     // Map of available observers
     private final Map<String, DeviceEventObserver> availableObservers; //map avec toutes les instance/beans qui heritent de
                                                                     //  DeviceEventObserver, donc EmailObserver, 

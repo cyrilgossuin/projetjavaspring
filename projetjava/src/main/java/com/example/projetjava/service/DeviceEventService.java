@@ -8,7 +8,7 @@ import com.example.projetjava.domain.DeviceEvent;
 import com.example.projetjava.observer.ObserverManager;
 import com.example.projetjava.repository.DeviceEventRepository;
 import com.example.projetjava.repository.DeviceRepository;
-import com.example.projetjava.simulator.DeviceSimulator;
+
 import com.example.projetjava.http.DeviceMessage;
 
 
