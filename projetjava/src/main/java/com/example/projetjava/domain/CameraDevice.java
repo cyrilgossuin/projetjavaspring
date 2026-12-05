@@ -2,14 +2,14 @@ package com.example.projetjava.domain;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+
 
 @Entity 
 public class CameraDevice extends Device {
     private EventTypeCamera type;
 
     public CameraDevice(){
-        
+
     }
     //j'appelle construteur et je rajoute type pour la camera
     public CameraDevice( String name, DeviceType deviceType, DeviceStatus status, float parameter1, float measurement1, LocalDate installationDate, EventTypeCamera type) {

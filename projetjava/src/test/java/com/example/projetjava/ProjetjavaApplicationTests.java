@@ -1,22 +1,20 @@
 package com.example.projetjava;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.time.LocalDateTime;
+
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import com.example.projetjava.domain.Device;
+
 import com.example.projetjava.domain.DeviceEvent;
 import com.example.projetjava.domain.EventTypeCamera;
-import com.example.projetjava.http.DeviceMessage;
+
 import com.example.projetjava.observer.ObserverManager;
-import com.example.projetjava.repository.DeviceRepository;
-import com.example.projetjava.service.DeviceEventService;
+
 import com.example.projetjava.visitor.DeviceStatutVisitor;
 import com.example.projetjava.visitor.VisitorManager;
 

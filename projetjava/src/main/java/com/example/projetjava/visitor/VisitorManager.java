@@ -12,7 +12,7 @@ import com.example.projetjava.domain.DeviceEvent;
 /// import pr le pdf
 /// 
 import java.io.File;
-import java.io.FileOutputStream;
+
 import com.lowagie.text.Document;
 import com.lowagie.text.Paragraph;
 import com.lowagie.text.pdf.PdfWriter;

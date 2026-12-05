@@ -1,7 +1,7 @@
 package com.example.projetjava.domain;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+
 import jakarta.persistence.*;
 
 @Entity
