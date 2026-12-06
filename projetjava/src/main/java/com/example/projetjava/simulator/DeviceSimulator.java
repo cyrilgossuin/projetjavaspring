@@ -1,5 +1,6 @@
 package com.example.projetjava.simulator;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import com.example.projetjava.service.DeviceEventService;
 import com.example.projetjava.domain.CameraDevice;
@@ -14,6 +15,8 @@ import java.time.LocalDate;
 
 //juste un simulator pour envoyer des events fictifs, pas de logique de simulation complexe
 @Component
+@Order(1)
+
 public class DeviceSimulator implements CommandLineRunner {
     private DeviceEventService eventService; // jsp qui a fait ca mais c'est la seule erreur qu'il nous reste?
     private DeviceRepository repository_camera;
