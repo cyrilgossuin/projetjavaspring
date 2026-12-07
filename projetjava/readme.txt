@@ -8,7 +8,7 @@ JAVA TO DO LIST (08-12)
 -Partie http 
 - tester les limites (en mode Benjelloun)
 - rapport
-
+- test unitaires.
 
 - clean le code genre les petits easter egg, faites git
 pull et allez ds le dossier reports 
