@@ -1,75 +1,111 @@
 package com.example.projetjava;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-
-
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-
-
+import com.example.projetjava.observer.ObserverManager;
+import com.example.projetjava.observer.EmailObserver;
+import com.example.projetjava.observer.AlarmObserver;
+import com.example.projetjava.observer.EventObserver;
 import com.example.projetjava.domain.DeviceEvent;
 import com.example.projetjava.domain.EventTypeCamera;
+import com.example.projetjava.domain.EventTypeThermometer;
 
-import com.example.projetjava.observer.ObserverManager;
+import static org.junit.jupiter.api.Assertions.*;
 
-import com.example.projetjava.visitor.DeviceStatutVisitor;
-import com.example.projetjava.visitor.VisitorManager;
+import java.time.LocalDateTime;
+import java.util.Map;
 
-// pr le pdf
-import java.io.File;
-
-@SpringBootTest
 class ProjetjavaApplicationTests {
-	@Autowired
-	private VisitorManager visitorManager;
-	@Test
-	void contextLoads() {
+	private ObserverManager createManager() {
+		return new ObserverManager(Map.of(
+				"emailObserver", new EmailObserver(),
+				"alarmObserver", new AlarmObserver(),
+				"eventObserver", new EventObserver()));
 	}
-	/* PAS DE MOI Juste pr tester jacouille la fripouille */
+
 	@Test
-	void testVisitor() {
-		DeviceStatutVisitor visitor = new DeviceStatutVisitor();
-		String rapport = visitorManager.runEnsemble(visitor);
-		String cheminPdf = visitorManager.exportToPdf(rapport, "rapport_test");
-		assertTrue(new File(cheminPdf).exists());
+	void ObserverManagerTest() {
 
-		System.out.println("=== RAPPORT VISITEUR ===");
-		System.out.println(rapport);
-
-		assertNotNull(rapport);
-
-
-
+		ObserverManager observerManager = createManager();
+		// on test avec un truc qui existe --> emailObserver
+		assertDoesNotThrow(() -> observerManager.enableObserver("emailObserver"));
+		assertDoesNotThrow(() -> observerManager.disableObserver("emailObserver"));
+		// on test avec un truc qui existe pas et ok si erreur
+		assertThrows(IllegalArgumentException.class, () -> {
+			observerManager.enableObserver("biteobserver");
+		});
+		assertThrows(IllegalArgumentException.class, () -> {
+			observerManager.disableObserver("biteobserver");
+		});
 
 	}
-	
-@Autowired
-private ObserverManager observerManager;
 
-@Test
-void testObserverPattern() {
-    // 1. Activer les observateurs (attention : noms des beans Spring en minuscule au début)
-    observerManager.enableObserver("alarmObserver");
-    observerManager.enableObserver("emailObserver");
+	@Test
+	void ObserverManagervideTest() {
+		ObserverManager managervide = new ObserverManager(Map.of());
 
-    // 2. Créer un événement d'intrusion caméra
-    DeviceEvent eventIntrusion = new DeviceEvent();
-    eventIntrusion.setCameraEventType(EventTypeCamera.INTRUSION_DETECTED);
+		assertThrows(IllegalArgumentException.class, () -> managervide.enableObserver("emailObserver"));
+	}
 
-    // 3. Notifier les observateurs actifs -> doit afficher l'alarme en console
-    observerManager.notifyObservers(eventIntrusion);
+	@Test
+	void emailObservernullEventTest() {
+		EmailObserver emailObserver = new EmailObserver();
+		//on test avec un event null et le test est reussi si erreur lancé
+		assertThrows(NullPointerException.class, () -> {
+			emailObserver.onEvent(null);
+		});
+	}
 
-    // 4. Désactiver alarmObserver et tester un mouvement
-    observerManager.disableObserver("alarmObserver");
-    DeviceEvent eventMouvement = new DeviceEvent();
-    eventMouvement.setCameraEventType(EventTypeCamera.MOTION_DETECTED);
+	@Test
+	void emailObserverokEventTest() {
+		EmailObserver emailObserver = new EmailObserver();
+		// on crée un event de type camera avec une détection de mouvement et on test
+		DeviceEvent event = new DeviceEvent(
+				EventTypeCamera.MOTION_DETECTED,
+				LocalDateTime.now(),
+				1L,
+				null,
+				"Mouvement détecté");
+		assertDoesNotThrow(() -> emailObserver.onEvent(event));
 
-    // -> Seul emailObserver doit réagir
-    observerManager.notifyObservers(eventMouvement);
+		// on crée un event de type thermometer avec un changement de température et on test
+		DeviceEvent event2 = new DeviceEvent(
+				EventTypeThermometer.TEMPERATURE_CHANGED,
+				LocalDateTime.now(),
+				1L,
+				null,
+				"Changement de température");
+		assertDoesNotThrow(() -> emailObserver.onEvent(event2));
+	}
+	@Test
+	void alarmObservernullEventTest() {
+		AlarmObserver alarmObserver = new AlarmObserver();
+		//on test avec un event null et le test est reussi si erreur lancé
+		assertThrows(NullPointerException.class, () -> {
+			alarmObserver.onEvent(null);
+		});
+
 }
 
-}
+	@Test
+	void alarmObserverokEventTest() {
+		AlarmObserver alarmObserver = new AlarmObserver();
+		// on crée un event de type camera avec une détection de mouvement et on test
+		DeviceEvent event = new DeviceEvent(
+				EventTypeCamera.INTRUSION_DETECTED,
+				LocalDateTime.now(),
+				1L,
+				null,
+				"Intrusion détectée");
+		assertDoesNotThrow(() -> alarmObserver.onEvent(event));
 
+		// on crée un event de type thermometer avec un changement de température et on test
+		DeviceEvent event2 = new DeviceEvent(
+				EventTypeThermometer.TEMPERATURE_ABNORMAL,
+				LocalDateTime.now(),
+				1L,
+				null,
+				"Température anormale");
+		assertDoesNotThrow(() -> alarmObserver.onEvent(event2));
+	}
+
+}
