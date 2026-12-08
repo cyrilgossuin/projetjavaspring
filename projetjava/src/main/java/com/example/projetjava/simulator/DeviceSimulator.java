@@ -44,11 +44,12 @@ public void run(String ... args){
 
 
 
-    DeviceMessage msg1=new DeviceMessage(1, 1, LocalDateTime.now(), "caméra"); //  Camera : 1 = intrusion ; deviceID value et timestamp, type cam ou thermo
-    DeviceMessage msg2=new DeviceMessage();
-    DeviceMessage msg3=new DeviceMessage();
-    DeviceMessage msg4=new DeviceMessage();
-    DeviceMessage msg5=new DeviceMessage();
+    DeviceMessage msg1=new DeviceMessage(1L, 1, LocalDateTime.now(), "camera"); //  Camera : 1 = intrusion ; deviceID value et timestamp, type cam ou thermo
+    DeviceMessage msg2=new DeviceMessage(2L, 1, LocalDateTime.now(), "camera");
+    DeviceMessage msg3=new DeviceMessage(3L, 55, LocalDateTime.now(), "thermometer");
+    DeviceMessage msg4=new DeviceMessage(3L, 65, LocalDateTime.now(), "thermometer");
+    DeviceMessage msg5=new DeviceMessage(3L, 75, LocalDateTime.now(), "thermometer");
+
 
 
     eventService.process(msg1);
