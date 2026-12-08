@@ -2,21 +2,24 @@ package com.example.projetjava;
 
 import org.junit.jupiter.api.Test;
 import com.example.projetjava.observer.ObserverManager;
+import com.example.projetjava.visitor.DeviceStatutVisitor;
 import com.example.projetjava.observer.EmailObserver;
 import com.example.projetjava.observer.AlarmObserver;
 import com.example.projetjava.observer.EventObserver;
+import com.example.projetjava.domain.Device;
 import com.example.projetjava.domain.DeviceEvent;
 import com.example.projetjava.domain.EventTypeCamera;
 import com.example.projetjava.domain.EventTypeThermometer;
-
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Map;
 
 class ProjetjavaApplicationTests {
 
-	//on fait les tests pour le pattern observer, on test les enable et disable observer, on test aussi les event null et event ok pour chaque observer
+	// on fait les tests pour le pattern observer, on test les enable et disable
+	// observer, on test aussi les event null et event ok pour chaque observer
 	private ObserverManager createManager() {
 		return new ObserverManager(Map.of(
 				"emailObserver", new EmailObserver(),
@@ -42,6 +45,7 @@ class ProjetjavaApplicationTests {
 	}
 
 	@Test
+	// on test avec un manager vide et on test enable observer et ok si erreur
 	void ObserverManagervideTest() {
 		ObserverManager managervide = new ObserverManager(Map.of());
 
@@ -51,7 +55,7 @@ class ProjetjavaApplicationTests {
 	@Test
 	void emailObservernullEventTest() {
 		EmailObserver emailObserver = new EmailObserver();
-		//on test avec un event null et le test est reussi si erreur lancé
+		// on test avec un event null et le test est reussi si erreur lancé
 		assertThrows(NullPointerException.class, () -> {
 			emailObserver.onEvent(null);
 		});
@@ -69,7 +73,8 @@ class ProjetjavaApplicationTests {
 				"Mouvement détecté");
 		assertDoesNotThrow(() -> emailObserver.onEvent(event));
 
-		// on crée un event de type thermometer avec un changement de température et on test
+		// on crée un event de type thermometer avec un changement de température et on
+		// test
 		DeviceEvent event2 = new DeviceEvent(
 				EventTypeThermometer.TEMPERATURE_CHANGED,
 				LocalDateTime.now(),
@@ -78,15 +83,16 @@ class ProjetjavaApplicationTests {
 				"Changement de température");
 		assertDoesNotThrow(() -> emailObserver.onEvent(event2));
 	}
+
 	@Test
 	void alarmObservernullEventTest() {
 		AlarmObserver alarmObserver = new AlarmObserver();
-		//on test avec un event null et le test est reussi si erreur lancé
+		// on test avec un event null et le test est reussi si erreur lancé
 		assertThrows(NullPointerException.class, () -> {
 			alarmObserver.onEvent(null);
 		});
 
-}
+	}
 
 	@Test
 	void alarmObserverokEventTest() {
@@ -100,7 +106,8 @@ class ProjetjavaApplicationTests {
 				"Intrusion détectée");
 		assertDoesNotThrow(() -> alarmObserver.onEvent(event));
 
-		// on crée un event de type thermometer avec un changement de température et on test
+		// on crée un event de type thermometer avec un changement de température et on
+		// test
 		DeviceEvent event2 = new DeviceEvent(
 				EventTypeThermometer.TEMPERATURE_ABNORMAL,
 				LocalDateTime.now(),
@@ -109,6 +116,7 @@ class ProjetjavaApplicationTests {
 				"Température anormale");
 		assertDoesNotThrow(() -> alarmObserver.onEvent(event2));
 	}
+
 	@Test
 	void eventObservernullEventTest() {
 		EventObserver eventObserver = new EventObserver();
@@ -119,6 +127,7 @@ class ProjetjavaApplicationTests {
 	}
 
 	@Test
+	// pareil que alarm et email observer mais pour event observer
 	void eventObserverokEventTest() {
 		EventObserver eventObserver = new EventObserver();
 		DeviceEvent event = new DeviceEvent(
@@ -138,10 +147,41 @@ class ProjetjavaApplicationTests {
 		assertDoesNotThrow(() -> eventObserver.onEvent(event2));
 	}
 
+	// on test maintenant le pattern visitor
 
-	//on test maintenant le pattern visitor 
+	@Test
+	void deviceStatutVisitorTest() {
+		// On vérifie le nom du visiteur et le contenu
+		DeviceStatutVisitor visitor = new DeviceStatutVisitor();
 
-	
+		assertEquals("Rapport statut", visitor.getName());
+		assertNotNull(visitor.getReportContent());
+		assertTrue(visitor.getReportContent().contains("Total d'appareils : 0"));
+	}
 
+	@Test
+	void deviceStatutVisitorVisitDeviceTest() {
+		DeviceStatutVisitor visitor = new DeviceStatutVisitor();
+		Device device = new Device("Capteur salon", null, null, 0f, LocalDate.now());
+
+		assertDoesNotThrow(() -> visitor.visit(device));
+
+		String rapport = visitor.getReportContent();
+		assertNotNull(rapport);
+		assertTrue(rapport.contains("Total d'appareils : 1"));
+		assertTrue(rapport.contains("Capteur salon"));
+	}
+
+	@Test
+	void deviceStatutVisitorResetTest() {
+		DeviceStatutVisitor visitor = new DeviceStatutVisitor();
+		Device device = new Device("Caméra entrée", null, null, 0f, LocalDate.now());
+
+		visitor.visit(device);
+		assertTrue(visitor.getReportContent().contains("Total d'appareils : 1"));
+
+		assertDoesNotThrow(visitor::reset);
+		assertTrue(visitor.getReportContent().contains("Total d'appareils : 0"));
+	}
 
 }
