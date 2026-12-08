@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 @Component 
 
 public class ServiceLoginAspect {
-    // SYNTAXE 
+ /*   // SYNTAXE 
     // * (tous les return) com.example... (les methodes de ce dossier) *(..) (n'importe quelle methode de ces classes)
     // JoinPoint joinPoint donne les infos sur une methode 
     //puis on chope le nom de la methode et on print c est pas si dur que ca 
@@ -21,5 +21,5 @@ public class ServiceLoginAspect {
         "execution(* com.example.projetjava.visitor.*.*(..))")
     public void afficherEtape(JoinPoint joinPoint) {
         System.out.println("[AOP] Exécution de : " + joinPoint.getSignature().getName());
-    } // j'ai RIEN COMPRIS, adriano help me and thomas.
+    } // j'ai RIEN COMPRIS, adriano help me and thomas.*/ 
 }

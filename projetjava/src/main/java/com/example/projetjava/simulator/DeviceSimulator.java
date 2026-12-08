@@ -10,10 +10,11 @@ import com.example.projetjava.domain.DeviceType;
 import com.example.projetjava.domain.ThermometerDevice;
 import com.example.projetjava.http.DeviceMessage;
 import com.example.projetjava.repository.DeviceRepository;
-import com.example.projetjava.domain.EventTypeCamera;
-import com.example.projetjava.domain.EventTypeThermometer;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Random;
+
 import com.example.projetjava.observer.*;
 
 //juste un simulator pour envoyer des events fictifs, pas de logique de simulation complexe
@@ -22,12 +23,12 @@ import com.example.projetjava.observer.*;
 
 public class DeviceSimulator implements CommandLineRunner {
     private DeviceEventService eventService;
-    private ObserverManager observerManager;
+
     private DeviceRepository deviceRepository; // on va l'utiliser pr creer des objets (camera etc)
-    public DeviceSimulator(DeviceRepository deviceRepository, DeviceEventService eventService, ObserverManager observerManager) {
+    public DeviceSimulator(DeviceRepository deviceRepository, DeviceEventService eventService) {
         this.deviceRepository = deviceRepository;
         this.eventService = eventService;
-        this.observerManager=observerManager;
+       
     }
 
     
@@ -46,21 +47,41 @@ public void run(String ... args){
 
 
 
-    DeviceMessage msg1=new DeviceMessage(1L, 1, LocalDateTime.now(), "camera"); //  Camera : 1 = intrusion ; deviceID value et timestamp, type cam ou thermo
+    /*DeviceMessage msg1=new DeviceMessage(1L, 1, LocalDateTime.now(), "camera"); //  Camera : 1 = intrusion ; deviceID value et timestamp, type cam ou thermo
     DeviceMessage msg2=new DeviceMessage(2L, 1, LocalDateTime.now(), "camera");
     DeviceMessage msg3=new DeviceMessage(3L, 23, LocalDateTime.now(), "thermometer");
     DeviceMessage msg4=new DeviceMessage(3L, 65, LocalDateTime.now(), "thermometer");
-    DeviceMessage msg5=new DeviceMessage(3L, 75, LocalDateTime.now(), "thermometer");
+    DeviceMessage msg5=new DeviceMessage(3L, 75, LocalDateTime.now(), "thermometer");*/
 
-    observerManager.enableObserver("alarmObserver");
-    observerManager.enableObserver("emailObserver");
+    /*observerManager.enableObserver("alarmObserver");
+    observerManager.enableObserver("EmailObserver");*/
 
-    eventService.process(msg1);
+    /*eventService.process(msg1);
     eventService.process(msg2);
     eventService.process(msg3);
     eventService.process(msg4);
-    eventService.process(msg5);
+    eventService.process(msg5);*/
+new Thread(() -> {
+    Random random = new Random();
+    while (true) {
+        try {
+            //  Caméra 
+            int valCam = random.nextInt(2);
+            eventService.process(new DeviceMessage(1L, valCam, LocalDateTime.now(), "camera"));
 
+            // Thermomètre 
+            float temp = 20 + random.nextInt(61);
+            eventService.process(new DeviceMessage(3L, temp, LocalDateTime.now(), "thermometer"));
+
+            Thread.sleep(5000); // Pause de 5 secondes
+        } catch (InterruptedException e) {
+            break;
+        }
+        catch (IllegalArgumentException e) {
+           
+        }
+    }
+}).start();
 }
 
        
