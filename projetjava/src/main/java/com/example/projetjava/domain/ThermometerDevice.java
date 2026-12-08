@@ -11,9 +11,8 @@ public class ThermometerDevice extends Device {
 
 
     //j'appelle construteur et je rajoute type pour le thermometre
-    public ThermometerDevice( String name, DeviceType deviceType, DeviceStatus status, float parameter1, float measurement1, LocalDate installationDate, EventTypeThermometer type) {
+    public ThermometerDevice( String name, DeviceType deviceType, DeviceStatus status, float parameter1, float measurement1, LocalDate installationDate) {
         super( name,  deviceType,  status,  parameter1,  measurement1,  installationDate);
-        this.set_Type(type);
     }
     public void set_Type(EventTypeThermometer type) {
         this.type = type;

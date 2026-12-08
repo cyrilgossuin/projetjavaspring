@@ -9,7 +9,7 @@ import com.example.projetjava.domain.EventTypeThermometer;
 @Component //dit a spring de gerer cette classe
 public class EmailObserver implements DeviceEventObserver {
     public void onEvent(DeviceEvent event) {
-        // C'est ICI qu'on regarde event et qu'on lance l'action d'alarme
+        // C'est ICI qu'on regarde event et qu'on lance l'action de mail
        if (EventTypeCamera.MOTION_DETECTED == event.getCameraEventType()) {
             System.out.println("Email : mouvement détecté DANS EMAIL OBSERVER");
         }
