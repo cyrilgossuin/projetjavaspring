@@ -33,8 +33,8 @@ public class AlarmObserver implements DeviceEventObserver {
     }
 
     private void playTone(int hz, int durationMs) throws LineUnavailableException {
-        AudioFormat format = new AudioFormat(SAMPLE_RATE, 8, 1, true, false);
-        int numSamples = (int) ((durationMs / 1000.0) * SAMPLE_RATE);
+        AudioFormat format = new AudioFormat(SAMPLE_RATE, 16, 1, true, false);
+        int numSamples =  44100;//(int) ((durationMs / 1000.0) * SAMPLE_RATE);
         byte[] buffer = new byte[numSamples];
 
         for (int i = 0; i < numSamples; i++) {
