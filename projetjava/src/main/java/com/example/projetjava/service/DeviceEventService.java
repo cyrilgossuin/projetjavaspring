@@ -34,7 +34,7 @@ public class DeviceEventService {
         Device device = devices.findById(msg.deviceId())
             .orElseThrow(() -> new IllegalArgumentException(
                 "Appareil inconnu"));
-        DeviceEvent event;
+        DeviceEvent event = null;
         int moyenne = 18;
         // Création Event
         if(msg.type().equals("thermometer")) {
@@ -60,10 +60,14 @@ public class DeviceEventService {
         // 2. Comparer la mesure aux valeurs précédentes/seuils.
         // 3. Mettre à jour la mesure courante.
         // 4. Construire et enregistrer le DeviceEvent.
-
+        
+        if(event == null) {
+            throw new IllegalArgumentException("Aucun événement à traiter");
+        }
+        else{
         events.save(event);
 
         // Notifier après validation et création de l'événement.
-        observerManager.notifyObservers(event);
+        observerManager.notifyObservers(event);}
     }
 }
