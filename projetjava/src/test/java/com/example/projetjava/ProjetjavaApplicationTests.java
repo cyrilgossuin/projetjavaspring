@@ -15,6 +15,8 @@ import java.time.LocalDateTime;
 import java.util.Map;
 
 class ProjetjavaApplicationTests {
+
+	//on fait les tests pour le pattern observer, on test les enable et disable observer, on test aussi les event null et event ok pour chaque observer
 	private ObserverManager createManager() {
 		return new ObserverManager(Map.of(
 				"emailObserver", new EmailObserver(),
@@ -107,5 +109,39 @@ class ProjetjavaApplicationTests {
 				"Température anormale");
 		assertDoesNotThrow(() -> alarmObserver.onEvent(event2));
 	}
+	@Test
+	void eventObservernullEventTest() {
+		EventObserver eventObserver = new EventObserver();
+		// on test avec un event null et le test est reussi si erreur lancée
+		assertThrows(NullPointerException.class, () -> {
+			eventObserver.onEvent(null);
+		});
+	}
+
+	@Test
+	void eventObserverokEventTest() {
+		EventObserver eventObserver = new EventObserver();
+		DeviceEvent event = new DeviceEvent(
+				EventTypeCamera.INTRUSION_DETECTED,
+				LocalDateTime.now(),
+				1L,
+				null,
+				"Événement caméra");
+
+		assertDoesNotThrow(() -> eventObserver.onEvent(event));
+		DeviceEvent event2 = new DeviceEvent(
+				EventTypeThermometer.TEMPERATURE_ABNORMAL,
+				LocalDateTime.now(),
+				1L,
+				null,
+				"Événement thermomètre");
+		assertDoesNotThrow(() -> eventObserver.onEvent(event2));
+	}
+
+
+	//on test maintenant le pattern visitor 
+
+	
+
 
 }
