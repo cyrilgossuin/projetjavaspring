@@ -161,6 +161,7 @@ class ProjetjavaApplicationTests {
 
 	@Test
 	void deviceStatutVisitorVisitDeviceTest() {
+		//on crée un device qui on l'ajoute au rapport et on vérifie
 		DeviceStatutVisitor visitor = new DeviceStatutVisitor();
 		Device device = new Device("Capteur salon", null, null, 0f, LocalDate.now());
 
@@ -174,6 +175,7 @@ class ProjetjavaApplicationTests {
 
 	@Test
 	void deviceStatutVisitorResetTest() {
+		//on fait pareil mais avec un rest pour verif
 		DeviceStatutVisitor visitor = new DeviceStatutVisitor();
 		Device device = new Device("Caméra entrée", null, null, 0f, LocalDate.now());
 
