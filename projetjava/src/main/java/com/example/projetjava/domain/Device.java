@@ -29,12 +29,11 @@ public class Device {
 
 
     }
-    public Device( String name, DeviceType deviceType, DeviceStatus status, float parameter1, float measurement1, LocalDate installationDate){
+    public Device( String name, DeviceType deviceType, DeviceStatus status, float parameter1, LocalDate installationDate){
         this.name=name;
         this.deviceType=deviceType;
         this.status=status;
         this.parameter1=parameter1;
-        this.measurement1=measurement1;
         }
     public void accept(DeviceVisitor visitor) {
     visitor.visit(this);

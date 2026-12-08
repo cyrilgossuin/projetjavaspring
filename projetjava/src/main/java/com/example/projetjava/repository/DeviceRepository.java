@@ -10,3 +10,4 @@ public interface DeviceRepository extends JpaRepository<Device, Long> {
     List<Device> findByDeviceType(DeviceType deviceType);
 }
 
+// repository = liste des appareils.

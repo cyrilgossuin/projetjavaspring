@@ -12,8 +12,8 @@ public class CameraDevice extends Device {
 
     }
     //j'appelle construteur et je rajoute type pour la camera
-    public CameraDevice( String name, DeviceType deviceType, DeviceStatus status, float parameter1, float measurement1, LocalDate installationDate) {
-        super( name,  deviceType,  status,  parameter1,  measurement1,  installationDate);
+    public CameraDevice( String name, DeviceType deviceType, DeviceStatus status, float parameter1, LocalDate installationDate) {
+        super( name,  deviceType,  status,  parameter1, installationDate);
     }
     public void set_Type(EventTypeCamera type) {
         this.type = type;
