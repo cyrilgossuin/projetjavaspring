@@ -31,7 +31,6 @@ public class DeviceEvent {
         this.deviceId = deviceId;
         this.value = value;
         this.message = message;
-        this.type = type;
     }
 
     public DeviceEvent(EventTypeThermometer eventType, LocalDateTime timestamp, Long deviceId, Double value, String message) {
