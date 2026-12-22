@@ -76,7 +76,7 @@ public class UserCommandRunner implements CommandLineRunner {
         System.out.format(" \n Sous menu - choisir (activation) observatreur \n");
         System.out.format("1 - Observer Alarme \n");
         System.out.format("2 - Email \n");
-        System.out.format("3 - Comment l appeler \n");
+        System.out.format("3 - Alerte console \n");
         System.out.format("Votre choix : ");
 
 

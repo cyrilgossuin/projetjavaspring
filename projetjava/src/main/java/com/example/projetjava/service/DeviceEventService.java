@@ -65,9 +65,11 @@ public class DeviceEventService {
             throw new IllegalArgumentException("Aucun événement à traiter");
         }
         else{
+        event.setMessage(event.getMessage() + " : " + device.getName());
         events.save(event);
 
         // Notifier après validation et création de l'événement.
+
         observerManager.notifyObservers(event);}
     }
 }

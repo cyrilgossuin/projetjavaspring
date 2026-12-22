@@ -11,10 +11,10 @@ public class EmailObserver implements DeviceEventObserver {
     public void onEvent(DeviceEvent event) {
         // C'est ICI qu'on regarde event et qu'on lance l'action de mail
        if (EventTypeCamera.MOTION_DETECTED == event.getCameraEventType()) {
-            System.out.println("Email : mouvement détecté DANS EMAIL OBSERVER");
+           System.out.println("[Simulation de mail] " + event.getMessage());
         }
         if (EventTypeThermometer.TEMPERATURE_CHANGED == event.getThermometerEventType()) {
-            System.out.println("Email : température a changé DANS EMAIL OBSERVER");
+      System.out.println("[Simulation de mail] " + event.getMessage());
         }
     }
 }
