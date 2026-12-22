@@ -47,8 +47,8 @@ public class UserCommandRunner implements CommandLineRunner {
 
             switch(choix){
                 case "1" :
-                  sousObserver(true);  
-                  break;
+                    sousObserver(true);  
+                    break;
                 case "2":
                     sousObserver(false);
                     break;
