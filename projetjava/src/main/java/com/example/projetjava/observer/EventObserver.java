@@ -22,10 +22,10 @@ public class EventObserver implements DeviceEventObserver {
     @Override
     public void onEvent(DeviceEvent event) {
         if (EventTypeCamera.INTRUSION_DETECTED == event.getCameraEventType()) {
-            ecrire(event, "ALARME : intrusion détectée dans EVENT OBSERVER");
+            ecrire(event,"ALARME : " + event.getMessage());
         }
         if (EventTypeThermometer.TEMPERATURE_ABNORMAL == event.getThermometerEventType()) {
-            ecrire(event, "ALARME : temperature anormale détectée dans EVENT OBSERVER");
+            ecrire(event, "ALARME : " + event.getMessage());
         }
     }
 

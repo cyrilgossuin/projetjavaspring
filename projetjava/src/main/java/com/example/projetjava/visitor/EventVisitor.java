@@ -78,7 +78,7 @@ if(deviceEvent.getTimestamp()!=null){
 
 }
 
-if (deviceEvent.getValue() != null) {
+if (deviceEvent.getThermometerEventType() != null &&deviceEvent.getValue() != null) {
     float val = deviceEvent.getValue().floatValue();
     nbMesures++;
     sommeTemp += val;
