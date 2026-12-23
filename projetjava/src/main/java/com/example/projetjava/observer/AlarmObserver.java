@@ -43,7 +43,6 @@ public class AlarmObserver implements DeviceEventObserver {
         }
 
         try (SourceDataLine line = AudioSystem.getSourceDataLine(format)) {
-            System.out.println("Playing tone: ");
             line.open(format);
             line.start();
             line.write(buffer, 0, buffer.length);
@@ -56,11 +55,11 @@ public class AlarmObserver implements DeviceEventObserver {
         // C'est ICI qu'on regarde event et qu'on lance l'action d'alarme
     if (EventTypeCamera.INTRUSION_DETECTED == event.getCameraEventType()) {
             bipBip();
-            System  .out.println("BIP BIP");
+            System  .out.println("BIP BIP ");
         }
         if (EventTypeThermometer.TEMPERATURE_ABNORMAL == event.getThermometerEventType()) {
             bipBip();
-            System  .out.println("BIP BIP" );
+            System  .out.println("BIP BIP " );
         }
     }
 }

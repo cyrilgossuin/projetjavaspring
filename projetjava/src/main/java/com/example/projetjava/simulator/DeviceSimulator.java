@@ -66,12 +66,17 @@ new Thread(() -> {
     while (true) {
         try {
             //  Caméra 
-            int valCam = random.nextInt(2);
-            eventService.process(new DeviceMessage(1L, valCam, LocalDateTime.now(), "camera"));
+            int valCam = random.nextInt(3);
+            if(valCam == 1){System.out.println("Evenement 1 cree : Mouvement");}
+            else if(valCam == 2){System.out.println("Evenement 2 cree : Intrusion");}
+            else{System.out.println("Pas de Camera cree");};
+            eventService.process(new DeviceMessage(1L, valCam, LocalDateTime.now(), "camera"));            
 
             // Thermomètre 
-            float temp = 20 + random.nextInt(61);
+            float temp = 8 + random.nextInt(21);
+            System.out.println("Température : " + temp);
             eventService.process(new DeviceMessage(3L, temp, LocalDateTime.now(), "thermometer"));
+            System.out.println();
 
             Thread.sleep(5000); // Pause de 5 secondes
         } catch (InterruptedException e) {

@@ -61,15 +61,14 @@ public class DeviceEventService {
         // 3. Mettre à jour la mesure courante.
         // 4. Construire et enregistrer le DeviceEvent.
         
-        if(event == null) {
-            throw new IllegalArgumentException("Aucun événement à traiter");
+        if (event == null) {
+            return; // rien à signaler, ce n'est pas une erreur
         }
-        else{
+
         event.setMessage(event.getMessage() + " : " + device.getName());
         events.save(event);
 
         // Notifier après validation et création de l'événement.
-
-        observerManager.notifyObservers(event);}
+        observerManager.notifyObservers(event);
     }
 }
