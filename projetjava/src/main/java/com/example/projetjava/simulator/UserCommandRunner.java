@@ -41,6 +41,7 @@ public class UserCommandRunner implements CommandLineRunner {
             System.out.format("2 - Désactiver les notifications (Observer)\n");
             System.out.format("3 - Générer un rapport PDF (Visitor)\n ");
             System.out.format("4 - Quitter le menu \n");
+            System.out.format("Cliquez simplement sur enter si jamais le menu a disparu.\n");
             System.out.format("Quel choix souhaitez vous : ");
 
             String choix=scanner.nextLine();

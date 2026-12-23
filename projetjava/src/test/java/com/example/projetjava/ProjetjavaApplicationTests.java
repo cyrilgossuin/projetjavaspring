@@ -36,10 +36,10 @@ class ProjetjavaApplicationTests {
 		assertDoesNotThrow(() -> observerManager.disableObserver("emailObserver"));
 		// on test avec un truc qui existe pas et ok si erreur
 		assertThrows(IllegalArgumentException.class, () -> {
-			observerManager.enableObserver("biteobserver");
+			observerManager.enableObserver("testobserver");
 		});
 		assertThrows(IllegalArgumentException.class, () -> {
-			observerManager.disableObserver("biteobserver");
+			observerManager.disableObserver("testobserver");
 		});
 
 	}
