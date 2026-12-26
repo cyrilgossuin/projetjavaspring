@@ -32,7 +32,7 @@ public class EventVisitor implements DeviceVisitor{
     }
     @Override
     public void visit(Device device) {
-        // ici on s'en fout des appareils car c le visiteur de Event !!!!
+       
     }
     @Override
     public void visit(DeviceEvent deviceEvent) {
