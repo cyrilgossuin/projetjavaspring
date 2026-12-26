@@ -15,14 +15,14 @@ import java.time.format.DateTimeFormatter;
 
 @Component
 public class EventObserver implements DeviceEventObserver {
-    private static final Path FICHIER = Path.of("events.log");
+    private static final Path FICHIER = Path.of("projetjava", "allevents.txt");
     private static final DateTimeFormatter FORMAT =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
     @Override
     public void onEvent(DeviceEvent event) {
         if (EventTypeCamera.INTRUSION_DETECTED == event.getCameraEventType()) {
-            ecrire(event,"ALARME : " + event.getMessage());
+            ecrire(event, "ALARME : " + event.getMessage());
         }
         if (EventTypeThermometer.TEMPERATURE_ABNORMAL == event.getThermometerEventType()) {
             ecrire(event, "ALARME : " + event.getMessage());
@@ -31,11 +31,14 @@ public class EventObserver implements DeviceEventObserver {
 
     private void ecrire(DeviceEvent event, String message) {
         String ligne = event.getTimestamp().format(FORMAT) + " - " + message;
-        System.out.println(ligne);
         try {
-            Files.writeString(FICHIER, ligne + System.lineSeparator(),
+            Files.writeString(
+                    FICHIER,
+                    ligne + System.lineSeparator(),
                     StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.APPEND
+            );
         } catch (IOException e) {
             System.err.println("Impossible d'écrire dans le fichier : " + e.getMessage());
         }

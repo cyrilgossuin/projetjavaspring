@@ -36,10 +36,10 @@ public class UserCommandRunner implements CommandLineRunner {
     public void run(String... args) { // methode propre a spring me demandez pas pourquoi
         boolean running = true; 
         while(running==true){
-            System.out.format(" \n MENU : \n");
+            System.out.format(" \nMENU : \n");
             System.out.format("1 - Activer les notifications (Observer)\n");
             System.out.format("2 - Désactiver les notifications (Observer)\n");
-            System.out.format("3 - Générer un rapport PDF (Visitor)\n ");
+            System.out.format("3 - Générer un rapport PDF (Visitor)\n");
             System.out.format("4 - Quitter le menu \n");
             System.out.format("Cliquez simplement sur enter si jamais le menu a disparu.\n");
             System.out.format("Quel choix souhaitez vous : ");
@@ -48,10 +48,10 @@ public class UserCommandRunner implements CommandLineRunner {
 
             switch(choix){
                 case "1" :
-                    sousObserver(true);  
+                    sousObserver(true,"activation");  
                     break;
                 case "2":
-                    sousObserver(false);
+                    sousObserver(false,"désactivation");
                     break;
                 case "3":
                     sousVisitor();
@@ -73,11 +73,11 @@ public class UserCommandRunner implements CommandLineRunner {
     
     }
 
-    public void sousObserver(boolean activer){
-        System.out.format(" \n Sous menu - choisir (activation) observatreur \n");
+    public void sousObserver(boolean activer, String s){
+        System.out.format(" \nSous menu - choisir ("+s+") observatreur \n");
         System.out.format("1 - Observer Alarme \n");
         System.out.format("2 - Email \n");
-        System.out.format("3 - Alerte console \n");
+        System.out.format("3 - Alerte fichier \"allevents.txt\" \n");
         System.out.format("Votre choix : ");
 
 

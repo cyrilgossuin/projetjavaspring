@@ -1,0 +1,16 @@
+26/12/2026 14:54:36 - ALARME : Intrusion détectée : Camera 1
+26/12/2026 14:54:41 - ALARME : Intrusion détectée : Camera 1
+26/12/2026 14:54:41 - ALARME : Température anormale : Thermo Dynamique
+26/12/2026 14:54:46 - ALARME : Intrusion détectée : Camera 1
+26/12/2026 14:55:06 - ALARME : Intrusion détectée : Camera 2
+26/12/2026 14:55:11 - ALARME : Intrusion détectée : Camera 1
+26/12/2026 14:55:31 - ALARME : Intrusion détectée : Camera 2
+26/12/2026 14:55:31 - ALARME : Température anormale : Thermo Dynamique
+26/12/2026 14:55:41 - ALARME : Température anormale : Thermo Dynamique
+26/12/2026 14:55:46 - ALARME : Température anormale : Thermo Dynamique
+26/12/2026 14:55:56 - ALARME : Intrusion détectée : Camera 1
+26/12/2026 14:56:06 - ALARME : Température anormale : Thermo Dynamique
+26/12/2026 14:56:11 - ALARME : Température anormale : Thermo Dynamique
+26/12/2026 14:56:16 - ALARME : Intrusion détectée : Camera 2
+26/12/2026 14:56:21 - ALARME : Température anormale : Thermo Dynamique
+26/12/2026 14:56:31 - ALARME : Intrusion détectée : Camera 1
