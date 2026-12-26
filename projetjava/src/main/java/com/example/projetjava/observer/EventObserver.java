@@ -15,7 +15,7 @@ import java.time.format.DateTimeFormatter;
 
 @Component
 public class EventObserver implements DeviceEventObserver {
-    private static final Path FICHIER = Path.of("projetjava", "allevents.txt");
+    private static final Path FICHIER = Path.of("allevents.txt");
     private static final DateTimeFormatter FORMAT =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
