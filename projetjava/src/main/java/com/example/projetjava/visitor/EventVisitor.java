@@ -108,7 +108,7 @@ if (deviceEvent.getThermometerEventType() != null &&deviceEvent.getValue() != nu
     }
     @Override
     public String getReportContent() {
-       String rapport = "RAPPORT DES EVENEMENTS \n"; // le string va etre bad long
+       String rapport = "RAPPORT DES EVENEMENTS \n"; 
     rapport += "Total d'evenements : " + totevent + "\n\n";
     rapport += " Par type\n";
     for (String type : NbreParType.keySet()) {

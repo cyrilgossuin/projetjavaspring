@@ -33,7 +33,7 @@ public class UserCommandRunner implements CommandLineRunner {
     }
 
     @Override 
-    public void run(String... args) { // methode propre a spring me demandez pas pourquoi
+    public void run(String... args) { 
         boolean running = true; 
         while(running==true){
             System.out.format(" \nMENU : \n");
